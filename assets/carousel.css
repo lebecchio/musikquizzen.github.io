@@ -34,3 +34,7 @@ main.carousel img{ -webkit-user-drag:none; user-select:none; pointer-events:none
 .carousel-dots i.on{ background:var(--accent,#d9593a); transform:scale(1.35); }
 @media (max-width:600px){ .carousel-ui button{ display:none; } .carousel-ui{ margin:-4px auto 14px; } }
 @media (prefers-reduced-motion:reduce){ main.carousel{ scroll-behavior:auto; } main.carousel .carousel-item > a{ transition:none; } }
+
+/* Quiz master button (top of the home screen) */
+.host-link{position:absolute;top:12px;right:clamp(14px,4vw,40px);z-index:20;font:600 11px/1 var(--font-body,system-ui),system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--text-muted,#99a);border:1px solid var(--text-faint,#556);padding:7px 10px;border-radius:999px;background:rgba(13,13,24,.6);backdrop-filter:blur(4px)}
+.host-link:hover,.host-link:focus-visible{color:var(--text,#fff);border-color:var(--text,#fff)}

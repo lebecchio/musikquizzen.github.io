@@ -65,3 +65,13 @@
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
   scan();
 })();
+
+/* "Quiz master" button on the home screen -> answer sheet (behind a spoiler warning). Separate from React's tree. */
+(function () {
+  var a = document.createElement('a');
+  a.href = '/answers.html'; a.className = 'host-link'; a.textContent = 'Quiz master';
+  a.setAttribute('aria-label', 'Quiz master answer sheet (spoilers)');
+  function sync() { var h = location.hash; a.style.display = (!h || h === '#' || h === '#/') ? '' : 'none'; }
+  window.addEventListener('hashchange', sync); window.addEventListener('popstate', sync); setInterval(sync, 250); sync();
+  (document.body ? Promise.resolve() : new Promise(function (r) { document.addEventListener('DOMContentLoaded', r); })).then(function () { document.body.appendChild(a); });
+})();
