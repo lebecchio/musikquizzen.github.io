@@ -1,0 +1,46 @@
+/* 8-bit theme: loaded after the main stylesheet, overrides its variables */
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;500;600;700&display=swap");
+:root{
+  --bg:#0f0f1b; --bg-surface:#1a1c2c; --bg-elevated:#262b44;
+  --text:#f4f4f4; --text-muted:#a8b4d8; --text-faint:#5d6b99;
+  --accent:#ff004d; --accent-hover:#ff5c8a; --gold:#ffec27; --gold-soft:#ffec271a;
+  --border:#f4f4f422;
+  --font-display:"Press Start 2P", monospace; --font-body:"Pixelify Sans", monospace;
+}
+body{ -webkit-font-smoothing:none; font-smooth:never; background:var(--bg); }
+/* retro scanlines instead of film grain */
+body:after{
+  opacity:1 !important; background-size:auto !important;
+  background-image:repeating-linear-gradient(0deg, rgba(0,0,0,.09) 0, rgba(0,0,0,.09) 1px, transparent 1px, transparent 3px) !important;
+}
+/* everything square */
+*, *::before, *::after{ border-radius:0 !important; }
+/* display text: pixel font needs less letterspacing/tighter sizing */
+h1,h2,h3{ text-shadow:3px 3px 0 #000; line-height:1.25 !important; letter-spacing:0 !important; }
+h1{ font-size:clamp(28px,5.5vw,56px) !important; }
+h3{ font-size:clamp(10px,1.1vw,12px) !important; overflow-wrap:anywhere; hyphens:auto; }
+span[style*="font-display"], p[style*="font-display"]{ line-height:1.5 !important; letter-spacing:0 !important; }
+/* buttons: chunky pixel buttons that press down */
+button{ box-shadow:4px 4px 0 #000; border:3px solid var(--text) !important; font-family:var(--font-display) !important;
+  font-size:10px !important; letter-spacing:0 !important; line-height:1.4; }
+button:active{ box-shadow:0 0 0 #000; translate:4px 4px; }
+/* quiz-selection cards */
+main{ gap:22px !important; }
+main a > div{ border:4px solid var(--text); box-shadow:6px 6px 0 var(--accent); transition:translate .1s, box-shadow .1s; }
+main a:hover > div{ translate:-2px -2px; box-shadow:9px 9px 0 var(--accent); }
+main a > div img{ image-rendering:auto; }
+/* Spotify player */
+iframe{ border:3px solid var(--text); box-shadow:4px 4px 0 #000; }
+/* progress bar: blocky */
+div[style*="height: 2px"]{ height:8px !important; }
+::-webkit-scrollbar{ width:12px; } ::-webkit-scrollbar-thumb{ background:var(--text-faint); border-radius:0; }
+/* the quiz image, centred in a pixel frame */
+.quiz-frame{ border:6px solid var(--text); box-shadow:10px 10px 0 var(--accent); background:#000; }
+
+/* phones: stack the image above the controls so the image stays big */
+@media (max-width:760px){
+  div:has(> .quiz-left){ flex-direction:column !important; overflow-y:auto !important; }
+  .quiz-left{ flex:0 0 auto !important; padding:18px 18px 10px !important; }
+  .quiz-frame{ width:min(100%, 88vw) !important; }
+  .quiz-left + div{ flex:0 0 auto !important; border-left:0 !important; padding:14px 18px 40px !important; }
+}

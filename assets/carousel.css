@@ -1,0 +1,36 @@
+/* Swipeable category carousel (home screen) */
+main.carousel{
+  display:flex !important; grid-template-columns:none !important;
+  gap:clamp(14px,3vw,32px) !important; max-width:none !important; margin:0 !important;
+  overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; touch-action:pan-x pan-y;
+  padding:clamp(28px,6vh,64px) calc(50% - var(--card-w) / 2) clamp(56px,9vh,96px) !important;
+  scrollbar-width:none; cursor:grab; user-select:none; -webkit-user-select:none;
+  --card-w:min(74vw, 380px);
+  perspective:1200px;
+}
+main.carousel::-webkit-scrollbar{ display:none; }
+main.carousel.dragging{ scroll-snap-type:none; scroll-behavior:auto; cursor:grabbing; }
+main.carousel .carousel-item{ flex:0 0 var(--card-w); scroll-snap-align:center; scroll-snap-stop:always; }
+main.carousel .carousel-item > a{
+  display:block; transform:scale(var(--s,1)) rotateY(var(--r,0deg)); opacity:var(--o,1);
+  transition:transform .12s linear, opacity .12s linear; will-change:transform;
+  -webkit-user-drag:none;
+}
+main.carousel img{ -webkit-user-drag:none; user-select:none; pointer-events:none; }
+/* controls */
+.carousel-ui{ display:flex; align-items:center; justify-content:center; gap:18px; margin:-8px auto 28px; position:relative; z-index:2; }
+.carousel-ui button{
+  width:46px; height:46px; display:grid; place-items:center; font-size:20px; line-height:1;
+  background:var(--bg-elevated,#28241e); color:var(--text,#ede6db); border:1px solid var(--text-faint,#5e574d);
+  transition:background .15s, transform .1s;
+}
+.carousel-ui button:hover{ background:var(--accent,#d9593a); }
+.carousel-ui button:active{ transform:scale(.94); }
+.carousel-ui .count{ min-width:84px; text-align:center; color:var(--text-muted,#948b7e); font-size:14px; letter-spacing:.08em; }
+.carousel-ui .count b{ color:var(--text,#ede6db); }
+.carousel-dots{ display:flex; gap:7px; justify-content:center; flex-wrap:wrap; max-width:min(90vw,520px); margin:0 auto 40px; }
+.carousel-dots i{ width:8px; height:8px; background:var(--text-faint,#5e574d); cursor:pointer; transition:background .2s, transform .2s; }
+.carousel-dots i.on{ background:var(--accent,#d9593a); transform:scale(1.35); }
+@media (max-width:600px){ .carousel-ui button{ display:none; } .carousel-ui{ margin:-4px auto 14px; } }
+@media (prefers-reduced-motion:reduce){ main.carousel{ scroll-behavior:auto; } main.carousel .carousel-item > a{ transition:none; } }
